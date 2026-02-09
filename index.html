@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Wakanda | Professional Forex Trading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ============ GLOBAL ============ */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{background:#fff;color:#000;line-height:1.6;}
+a{text-decoration:none;color:#000;}
+.container{width:85%;margin:auto;}
+.btn{padding:10px 22px;border-radius:6px;cursor:pointer;font-weight:600;transition:0.3s;}
+.btn:hover{opacity:0.85;}
+
+/* ============ HEADER ============ */
+header{
+  padding:20px 10px 20px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:10px; /* inatoa spacing kidogo kutoka juu */
+  background:#fff;
+  z-index:999;
+  box-shadow:0 2px 6px rgba(249, 246, 246, 0.1);
+  border-radius:15px; /* Ongeza border-radius hapa */
+  margin:10px; /* optional, if you want some spacing around header */
+}
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#000;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+nav li a{
+  font-weight:600;
+}
+.btn-primary{
+  background:#d67342;
+  border:none;
+  color:#fff;
+}
+/* Hamburger lines */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+}
+
+/* Mobile menu hidden by default */
+nav ul.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Show menu */
+nav ul.mobile-menu.show {
+  display: flex;
+}
+
+/* Hamburger to X animation */
+.hamburger.active div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active div:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active div:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav ul.desktop-menu { display: none; }
+  .hamburger { display: flex; }
+}
+/* ============ HERO SPLIT LAYOUT ============ */
+.hero {
+  padding: 60px 20px;
+  margin-bottom: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  /* Gradient ya rangi nne: white → very light orange → pale peach → cream */
+  background: linear-gradient(90deg, #ffffff 0%, #f0ece9 25%, #f6f3f0 50%, #f1eeea 75%);
+  
+  background-size: 200% 100%; /* ili iwe na motion ya left to right */
+  animation: gradientWave 4s ease-in-out infinite;
+}
+
+@keyframes gradientWave {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+.hero-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+/* Left: Beginner Card */
+.hero-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.beginner-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.beginner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Right: Hero Text */
+.hero-right {
+  flex: 1.2;
+  color: hsl(0, 27%, 98%);
+  background: url('images/hero.jpg') center/cover no-repeat;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 0 rgba(0,0,0,0.2);
+}
+
+.hero-right h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero-right span {
+  color: #ff6a00;
+}
+
+.hero-right p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Responsive: Stack on mobile */
+@media(max-width: 768px){
+  .hero-container {
+    flex-direction: column-reverse; /* beginner card below hero text */
+  }
+
+  .hero-left, .hero-right {
+    width: 100%;
+  }
+
+  .hero-right {
+    padding: 25px;
+    min-height: 250px;
+  }
+
+  .hero-right h1 {
+    font-size: 32px;
+  }
+
+  .hero-right p {
+    font-size: 16px;
+  }
+
+  .beginner-card {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+
+/* ============ SECTIONS ============ */
+.section{padding:80px 0; border-bottom:1px solid #ebe6e2; box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.section h2{text-align:center;margin-bottom:40px;}
+
+/* CARD GRIDS */
+.card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+.card{background:#f8f8f8; padding:25px; border-radius:12px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.5s; opacity:0; transform: translateY(50px);}
+.card.in-view{opacity:1; transform: translateY(0);}
+.card h3{color:#ff6a00;margin-bottom:10px;font-size:20px;}
+.card p{color:#333;font-size:15px; line-height:1.5; margin-bottom:15px;}
+.card img{max-width:80px;margin-bottom:10px;}
+.card-btn{display:inline-block; margin-top:10px; padding:8px 18px; border-radius:6px; background:#000; color:#fff; font-size:14px; font-weight:600;}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+
+/* HEADER CARD SPECIAL */
+.header-card{border:2px solid #ff6a00; border-radius:20px; padding:30px; margin-bottom:30px;}
+
+/* ============ HORIZONTAL CAROUSELS ============ */
+.horizontal-carousel{overflow:hidden; position:relative;}
+.horizontal-carousel .carousel-track{display:flex; gap:20px; transition:transform 0.3s linear;}
+.horizontal-carousel .card{flex:0 0 auto; width:200px;}
+.horizontal-carousel .card:hover{cursor:pointer;}
+
+/* Stop carousel on hover */
+.horizontal-carousel .card:hover ~ .carousel-track,
+.horizontal-carousel .card:hover{animation-play-state:paused;}
+
+/* ============ COUNTER ============ */
+.counter{font-size:60px;font-weight:bold;color:#ff6a00;text-align:center;margin:20px 0;}
+.counter-icon{font-size:30px;color:#ff6a00;margin-right:10px;vertical-align:middle;}
+
+
+/* ============ Trading snapshot ============ */
+.horizontal-carousel {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.horizontal-carousel .carousel-track {
+  display: flex;
+  gap: 20px;
+  animation: scrollLeft 7s linear infinite;
+}
+
+.horizontal-carousel .card {
+  flex: 0 0 auto;
+  width: 220px; /* adjust based on your screenshot size */
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, z-index 0.3s ease;
+  cursor: pointer;
+}
+
+.horizontal-carousel .card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.horizontal-carousel .card:hover {
+  transform: scale(1.05);
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Modal for clicked screenshot */
+.screenshot-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.screenshot-modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.screenshot-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials-wrapper{overflow:hidden; position:relative;}
+.testimonials-grid{display:flex; gap:20px;}
+.testimonial-card{background:#f8f8f8;padding:20px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);min-width:250px; flex-shrink:0; color:#333;}
+.testimonial-card h4{margin-bottom:10px; color:#ff6a00; font-weight:bold;}
+.testimonial-card p{font-style:italic;}
+
+/* ============ VIDEO & BEGINNERS ============ */
+.video-section{display:flex; align-items:flex-start; gap:40px; flex-wrap:wrap;}
+.video-box{position:relative; overflow:hidden; border-radius:14px; flex:1 1 300px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.video-box iframe{position:absolute; top:0; left:0; width:100%; height:100%;}
+.beginner-info{flex:1 1 300px; text-align:left;}
+.beginner-info p{font-size:16px; margin-bottom:15px;}
+
+/* ============ FOOTER ============ */
+footer{background:#000;padding:60px 0 30px; color:#fff;}
+footer h4{color:#ff6a00; margin-bottom:15px;}
+footer p, footer a{font-size:14px;color:#fff;}
+.footer-bottom{color:#ff6a00; text-align:center; margin-top:20px;}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .video-section{flex-direction:column;}
+  .video-box{height:250px;}
+}
+@media(max-width:768px){
+  nav ul{display:none;}
+  .hamburger{display:flex;}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .video-box{height:200px;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<header>
+  <div class="logo">THE WAKANDA</div>
+  <nav>
+    <ul class="desktop-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Results</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><button class="btn btn-primary">Join Now</button></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Results</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><button class="btn btn-primary">Join Now</button></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <!-- Left: Beginner Card -->
+    <div class="hero-left">
+      <div class="card beginner-card">
+        <h3>For Beginners</h3>
+        <p>Simple step-by-step guidance to help newcomers enter Forex safely and confidently.</p>
+        <a href="beginner-resources.html" class="card-btn">Start Learning</a>
+      </div>
+    </div>
+
+    <!-- Right: Hero Text -->
+    <div class="hero-right">
+      <h1>Trade with Structure.<br><span>Grow with Discipline.</span></h1>
+      <p>Professional Forex Education, Trading Signals, and Local Support built for serious traders.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- RECOMMENDED BROKERS -->
+<section class="section">
+  <h2>Recommended Brokers</h2>
+  <div class="horizontal-carousel" id="brokers-carousel">
+    <div class="carousel-track">
+      <div class="card"><img src="images/exness-logo.png" alt="Exness"><h3>Exness</h3><p>Min deposit $10, leverage up to 1:2000, fast withdrawals.</p><a href="broker-details/exness.html" class="card-btn">About Broker</a></div>
+      <div class="card"><img src="images/deriv-logo.png" alt="Deriv"><h3>Deriv</h3><p>CFD & forex broker since 1999, multiple account types.</p><a href="broker-details/deriv.html" class="card-btn">About Broker</a></div>
+      <div class="card"><img src="images/jm-logo.png" alt="JM"><h3>JM</h3><p>Trusted broker, MT4/MT5 platforms.</p><a href="broker-details/jm.html" class="card-btn">About Broker</a></div>
+      <div class="card"><img src="images/binance-logo.png" alt="Binance"><h3>Binance</h3><p>Crypto & forex trading, low fees.</p><a href="broker-details/binance.html" class="card-btn">About Broker</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="section">
+  <h2>What We Do</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Local Tanzania Agent</h3>
+      <p>On-ground support, guidance, and trust for local traders to ensure safe trading and quick assistance.</p>
+      <a href="contact.html" class="card-btn">Contact Agent</a>
+    </div>
+    <div class="card">
+      <h3>Mentorship</h3>
+      <p>Structured mentorship programs to transform beginners into disciplined, confident traders with real results.</p>
+      <a href="services.html#mentorship" class="card-btn">Join Mentorship</a>
+    </div>
+    <div class="card">
+      <h3>Trading Signals</h3>
+      <p>Timely trade alerts with high probability and strong risk management for optimal profit.</p>
+      <a href="services.html#signals" class="card-btn">View Signals</a>
+    </div>
+  </div>
+</section>
+
+<!--Official WakandaFX Performance Data -->
+<section class="section">
+  <h2>Official WakandaFX Performance Data</h2>
+  <div class="card-grid">
+    <div class="card"><span class="counter-icon">👥</span><h3>Customers Served</h3><p class="counter" data-target="316">0</p></div>
+    <div class="card"><span class="counter-icon">🎓</span><h3>Students Supported</h3><p class="counter" data-target="350">0</p></div>
+    <div class="card"><span class="counter-icon">📈</span><h3>Annual Performance (pips)</h3><p class="counter" data-target="50000">0</p></div>
+    <div class="card"><span class="counter-icon">🏆</span><h3>Average Win Rate (%)</h3><p class="counter" data-target="89">0</p></div>
+  </div>
+</section>
+
+<!-- TRADING SNAPSHOT -->
+<section class="section">
+  <h2>Trading Snapshot</h2>
+  <div class="horizontal-carousel" id="snapshot-carousel">
+    <div class="carousel-track">
+      <div class="card"><img src="images/screenshot1.png" alt="Snapshot 1"></div>
+      <div class="card"><img src="images/screenshot2.png" alt="Snapshot 2"></div>
+      <div class="card"><img src="images/screenshot3.png" alt="Snapshot 3"></div>
+      <div class="card"><img src="images/screenshot4.png" alt="Snapshot 4"></div>
+      <div class="card"><img src="images/screenshot5.png" alt="Snapshot 5"></div>
+      <div class="card"><img src="images/screenshot6.png" alt="Snapshot 6"></div>
+      <!-- Duplicate cards for infinite scroll -->
+      <div class="card"><img src="images/screenshot1.png" alt="Snapshot 1"></div>
+      <div class="card"><img src="images/screenshot2.png" alt="Snapshot 2"></div>
+      <div class="card"><img src="images/screenshot3.png" alt="Snapshot 3"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Modal HTML -->
+<div class="screenshot-modal" id="screenshot-modal">
+  <img src="" alt="Screenshot Preview" id="modal-img">
+</div>
+
+<script>
+// ===== HORIZONTAL CAROUSEL =====
+function initHorizontalCarousel(id, speed = 1.3) {
+  const carousel = document.getElementById(id);
+  const track = carousel.querySelector('.carousel-track');
+  const cards = Array.from(track.children);
+
+  // Duplicate cards for infinite scroll
+  const clones = cards.map(c => c.cloneNode(true));
+  clones.forEach(c => track.appendChild(c));
+
+  let position = 0;
+  let currentSpeed = speed;
+
+  function animate() {
+    position -= currentSpeed;
+    if (Math.abs(position) >= track.scrollWidth / 2) position = 0;
+    track.style.transform = `translateX(${position}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Pause on hover
+  track.addEventListener('mouseenter', () => currentSpeed = 0);
+  track.addEventListener('mouseleave', () => currentSpeed = speed);
+
+  // Click to enlarge
+  const modal = document.getElementById('screenshot-modal');
+  const modalImg = document.getElementById('modal-img');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modal.classList.add('show');
+      modalImg.src = card.querySelector('img').src;
+      currentSpeed = 0; // stop animation while modal open
+    });
+  });
+
+  // Close modal on click
+  modal.addEventListener('click', () => {
+    modal.classList.remove('show');
+    currentSpeed = speed; // resume animation
+  });
+}
+
+// Initialize carousel
+initHorizontalCarousel('snapshot-carousel', 1.3);
+</script>
+
+<!-- VIDEO & BEGINNERS -->
+<section class="section">
+  <h2>New to Forex?</h2>
+  <div class="video-section">
+    <div class="video-box">
+      <video controls poster="images/video-poster.jpg" style="width:100%; height:100%;">
+        <source src="video/tutorial.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="beginner-info">
+      <p>Welcome to Forex trading! Start your journey with simple steps, understand market basics, risk management, and trading psychology to grow confidently.</p>
+      <a href="beginner-resources.html" class="btn btn-primary">Resource Support for Beginners</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <h2>Testimonials</h2>
+  <div class="testimonials-wrapper" id="testimonials-carousel">
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><h4>John</h4><p>"Hii service ni kali kweli, nashuka profit kila wiki!"</p></div>
+      <div class="testimonial-card"><h4>Aisha</h4><p>"Signals wanatuma ni poa, nimefanikiwa kutumia."</p></div>
+      <div class="testimonial-card"><h4>Kamau</h4><p>"Mentorship yao inakufundisha jinsi ya kuwa disciplined trader."</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="card-grid">
+      <div><h4>Social</h4><p><a href="#">Telegram</a></p><p><a href="#">Instagram</a></p></div>
+      <div><h4>Quick Links</h4><p><a href="#">About</a></p><p><a href="#">Services</a></p></div>
+      <div><h4>Contact</h4><p>Email: support@thewakanda.com</p><p>WhatsApp: +255 XXX XXX XXX</p></div>
+      <div><h4>Risk Disclosure</h4><p>Trading forex involves risk. Past performance is not guaranteed. We do not provide financial advice.</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 The Wakanda. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+// ===== MOBILE MENU =====
+function toggleMenu(){document.querySelector('.mobile-menu').classList.toggle('show');}
+
+// ===== COUNTER =====
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 200;
+    if(count < target){counter.innerText = Math.ceil(count + increment);setTimeout(updateCount, 15);}
+    else counter.innerText = target;
+  }; updateCount();
+});
+
+// ===== HORIZONTAL CAROUSELS =====
+function startCarousel(id,speed){
+  const carousel = document.getElementById(id);
+  const track = carousel.querySelector('.carousel-track') || carousel.querySelector('.testimonials-grid');
+  const cards = Array.from(track.children);
+  const clone = cards.map(c => c.cloneNode(true));
+  clone.forEach(c => track.appendChild(c));
+  let position = 0;
+  function animate(){
+    position -= speed;
+    if(Math.abs(position) >= track.scrollWidth/2) position = 0;
+    track.style.transform = `translateX(${position}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+startCarousel('brokers-carousel',0.5);
+startCarousel('testimonials-carousel',0.4);
+
+// ===== SMOOTH ENTRANCE ANIMATION =====
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+    }
+  });
+},{threshold:0.6});
+document.querySelectorAll('.card').forEach(card=>observer.observe(card));
+
+</script>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');  // animate to X
+  mobileMenu.classList.toggle('show');  // toggle menu
+});
+</script>
+</body>
+</html>
